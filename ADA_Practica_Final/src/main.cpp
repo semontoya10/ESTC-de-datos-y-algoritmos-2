@@ -98,15 +98,15 @@ int main() {
             auto customersCopy = customers;
 
             // Modulo A
-            ModuloA::ejecutar(customersCopy, resultsDir + "moduloA_output.txt");
+            ModuloA::ejecutar(customersCopy, resultsDir + "solicitudes_ordenadas.csv", resultsDir + "busquedas_A.txt");
             moduloADone = true;
 
             // Modulo B (usa datos ordenados del Modulo A)
-            groups = ModuloB::ejecutar(customersCopy, resultsDir + "moduloB_output.txt");
+            groups = ModuloB::ejecutar(customersCopy, resultsDir + "mst_red.txt");
             moduloBDone = true;
 
             // Modulo C (usa grupos del Modulo B)
-            ModuloC::ejecutar(groups, resultsDir + "moduloC_output.txt");
+            ModuloC::ejecutar(groups, resultsDir + "asignacion_bw.txt");
 
             std::cout << "\n========================================================" << std::endl;
             std::cout << "  PIPELINE COMPLETO FINALIZADO" << std::endl;
@@ -114,15 +114,16 @@ int main() {
                       << tTotal.elapsed() << " ms" << std::endl;
             std::cout << "========================================================" << std::endl;
             std::cout << "\n  Archivos generados en " << resultsDir << ":" << std::endl;
-            std::cout << "    - moduloA_output.txt" << std::endl;
-            std::cout << "    - moduloB_output.txt" << std::endl;
-            std::cout << "    - moduloC_output.txt" << std::endl;
+            std::cout << "    - solicitudes_ordenadas.csv" << std::endl;
+            std::cout << "    - busquedas_A.txt" << std::endl;
+            std::cout << "    - mst_red.txt" << std::endl;
+            std::cout << "    - asignacion_bw.txt" << std::endl;
             break;
         }
         case 2: {
             // ======= MODULO A =======
             auto customersCopy = customers;
-            ModuloA::ejecutar(customersCopy, resultsDir + "moduloA_output.txt");
+            ModuloA::ejecutar(customersCopy, resultsDir + "solicitudes_ordenadas.csv", resultsDir + "busquedas_A.txt");
             customers = customersCopy; // Actualizar con datos ordenados
             moduloADone = true;
             break;
@@ -131,10 +132,10 @@ int main() {
             // ======= MODULO B =======
             if (!moduloADone) {
                 std::cout << "\n  [INFO] Ejecutando Modulo A primero (prerequisito)..." << std::endl;
-                ModuloA::ejecutar(customers, resultsDir + "moduloA_output.txt");
+                ModuloA::ejecutar(customers, resultsDir + "solicitudes_ordenadas.csv", resultsDir + "busquedas_A.txt");
                 moduloADone = true;
             }
-            groups = ModuloB::ejecutar(customers, resultsDir + "moduloB_output.txt");
+            groups = ModuloB::ejecutar(customers, resultsDir + "mst_red.txt");
             moduloBDone = true;
             break;
         }
@@ -142,15 +143,15 @@ int main() {
             // ======= MODULO C =======
             if (!moduloADone) {
                 std::cout << "\n  [INFO] Ejecutando Modulo A primero (prerequisito)..." << std::endl;
-                ModuloA::ejecutar(customers, resultsDir + "moduloA_output.txt");
+                ModuloA::ejecutar(customers, resultsDir + "solicitudes_ordenadas.csv", resultsDir + "busquedas_A.txt");
                 moduloADone = true;
             }
             if (!moduloBDone) {
                 std::cout << "\n  [INFO] Ejecutando Modulo B primero (prerequisito)..." << std::endl;
-                groups = ModuloB::ejecutar(customers, resultsDir + "moduloB_output.txt");
+                groups = ModuloB::ejecutar(customers, resultsDir + "mst_red.txt");
                 moduloBDone = true;
             }
-            ModuloC::ejecutar(groups, resultsDir + "moduloC_output.txt");
+            ModuloC::ejecutar(groups, resultsDir + "asignacion_bw.txt");
             break;
         }
         case 0:

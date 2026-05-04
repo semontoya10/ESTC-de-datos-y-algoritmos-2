@@ -20,7 +20,7 @@ public:
                                 int left, int right, int targetTenure);
 
     // Ejecutar modulo completo con mediciones empiricas
-    static void ejecutar(std::vector<Customer>& customers, const std::string& outputPath);
+    static void ejecutar(std::vector<Customer>& customers, const std::string& outOrdenadas, const std::string& outBusquedas);
 
 private:
     static void merge(std::vector<Customer>& customers, int left, int mid, int right);

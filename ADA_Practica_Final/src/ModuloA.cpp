@@ -93,8 +93,9 @@ int ModuloA::binarySearchDesc(const std::vector<Customer>& customers,
 // 2. Ordenamiento completo descendente por tenure
 // 3. Busquedas binarias de ejemplo
 // =============================================================================
-void ModuloA::ejecutar(std::vector<Customer>& customers, const std::string& outputPath) {
-    std::ofstream out(outputPath);
+void ModuloA::ejecutar(std::vector<Customer>& customers, const std::string& outOrdenadas, const std::string& outBusquedas) {
+    std::ofstream out(outBusquedas);
+    std::ofstream csvOut(outOrdenadas);
 
     std::cout << "\n========================================================" << std::endl;
     std::cout << "  MODULO A: Procesamiento de Solicitudes" << std::endl;
@@ -156,6 +157,18 @@ void ModuloA::ejecutar(std::vector<Customer>& customers, const std::string& outp
     Timer tFull;
     mergeSort(customers, 0, customers.size() - 1);
     tFull.report();
+
+    // Escribir CSV completo
+    csvOut << "customerID,gender,SeniorCitizen,Partner,Dependents,tenure,PhoneService,MultipleLines,InternetService,OnlineSecurity,OnlineBackup,DeviceProtection,TechSupport,StreamingTV,StreamingMovies,Contract,PaperlessBilling,PaymentMethod,MonthlyCharges,TotalCharges,Churn\n";
+    for (const auto& c : customers) {
+        csvOut << c.customerID << "," << c.gender << "," << c.seniorCitizen << "," << c.partner << ","
+               << c.dependents << "," << c.tenure << "," << c.phoneService << "," << c.multipleLines << ","
+               << c.internetService << "," << c.onlineSecurity << "," << c.onlineBackup << ","
+               << c.deviceProtection << "," << c.techSupport << "," << c.streamingTV << ","
+               << c.streamingMovies << "," << c.contract << "," << c.paperlessBilling << ","
+               << c.paymentMethod << "," << c.monthlyCharges << "," << c.totalCharges << "," << c.churn << "\n";
+    }
+    csvOut.close();
 
     // Verificar ordenamiento
     bool sorted = true;
@@ -243,5 +256,5 @@ void ModuloA::ejecutar(std::vector<Customer>& customers, const std::string& outp
     }
 
     out.close();
-    std::cout << "\n  Resultados guardados en: " << outputPath << std::endl;
+    std::cout << "\n  Resultados guardados en: " << outOrdenadas << " y " << outBusquedas << std::endl;
 }
