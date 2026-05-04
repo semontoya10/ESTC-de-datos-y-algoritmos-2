@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cmath>
 #include <vector>
+#include <numeric>
 
 // =============================================================================
 // CREAR ITEMS - Convierte los grupos en items para la mochila

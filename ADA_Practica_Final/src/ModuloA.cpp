@@ -9,6 +9,7 @@
 #include <fstream>
 #include <iomanip>
 #include <algorithm>
+#include <cmath>
 
 // =============================================================================
 // MERGE - Funcion auxiliar que combina dos subarreglos ordenados
