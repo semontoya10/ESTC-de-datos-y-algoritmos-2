@@ -1,19 +1,21 @@
 // =============================================================================
-// Customer.h - Estructura de datos para representar un cliente de Telco
-// Practica Final Integradora - ADA 2026/01
+// parser.hpp - Lectura y parseo del CSV
+// Practica Final Integradora - ADA 2026/05
 // =============================================================================
-#ifndef CUSTOMER_H
-#define CUSTOMER_H
+#ifndef PARSER_HPP
+#define PARSER_HPP
 
 #include <string>
+#include <vector>
 
+// Estructura de datos del cliente (Telco Customer Churn)
 struct Customer {
     std::string customerID;
     std::string gender;
     int seniorCitizen;
     std::string partner;
     std::string dependents;
-    int tenure;                 // Antiguedad en meses
+    int tenure;
     std::string phoneService;
     std::string multipleLines;
     std::string internetService;
@@ -26,9 +28,18 @@ struct Customer {
     std::string contract;
     std::string paperlessBilling;
     std::string paymentMethod;
-    double monthlyCharges;      // Cargos mensuales
-    double totalCharges;        // Cargos totales acumulados
-    std::string churn;          // Si el cliente se fue ("Yes"/"No")
+    double monthlyCharges;
+    std::string totalCharges;
+    std::string churn;
 };
 
-#endif // CUSTOMER_H
+class Parser {
+public:
+    static std::vector<Customer> parse(const std::string& filename);
+
+private:
+    static std::vector<std::string> splitLine(const std::string& line);
+    static std::string trim(const std::string& str);
+};
+
+#endif // PARSER_HPP

@@ -1,6 +1,6 @@
 // =============================================================================
 // Timer.h - Utilidad para medir tiempos de ejecucion con alta precision
-// Practica Final Integradora - ADA 2026/01
+// Practica Final Integradora - ADA 2026/05
 // =============================================================================
 #ifndef TIMER_H
 #define TIMER_H

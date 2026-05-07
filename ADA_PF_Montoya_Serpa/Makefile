@@ -8,10 +8,12 @@ CXXFLAGS = -std=c++17 -O2 -Wall -Wextra
 
 SRC_DIR  = src
 SRC      = $(SRC_DIR)/main.cpp \
-           $(SRC_DIR)/CSVParser.cpp \
-           $(SRC_DIR)/ModuloA.cpp \
-           $(SRC_DIR)/ModuloB.cpp \
-           $(SRC_DIR)/ModuloC.cpp
+           $(SRC_DIR)/parser.cpp \
+           $(SRC_DIR)/mergesort.cpp \
+           $(SRC_DIR)/binary_search.cpp \
+           $(SRC_DIR)/graph.cpp \
+           $(SRC_DIR)/kruskal.cpp \
+           $(SRC_DIR)/knapsack.cpp
 
 TARGET   = practica_final
 
